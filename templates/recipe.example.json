@@ -1,0 +1,20 @@
+{
+  "source": "/replace/with/photo.JPG",
+  "ai_reference": "/replace/with/photo-natural.png",
+  "ai_tool": "Record the application, API and model label here",
+  "ai_prompt": "Copy the exact submitted prompt here",
+  "ai_follow_up": "Record any retry instruction here",
+  "steps": [
+    {"op": "red_denoise", "sigma": 1.2},
+    {"op": "channel_mixer", "r_from_g": 0.12, "keep": 0.85},
+    {"op": "auto_levels", "lo": 0.25, "hi": 99.8, "snap": 0.28, "mid": [1.04, 1.02, 0.94]},
+    {"op": "neutral_shadows", "amount": 0.32},
+    {"op": "match_color", "strength": 0.70},
+    {"op": "shadows_highlights", "amount": 0.16},
+    {"op": "s_curve", "strength": 0.08},
+    {"op": "clarity", "amount": 0.10},
+    {"op": "unsharp", "radius": 1.4, "percent": 40, "threshold": 5}
+  ],
+  "notes": "EXAMPLE ONLY. Tune every operation for the individual photograph.",
+  "limitations": "Record unrecoverable colour, blur, turbidity and AI-redrawn content here."
+}

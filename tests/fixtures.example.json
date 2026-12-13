@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy to fixtures.local.json (git-ignored) and point at local files. Originals are only read.",
+  "legacy_scripts": "/path/to/portable/underwater-photo-workflow/scripts",
+  "cases": [
+    {
+      "name": "approved edit 1",
+      "source": "/path/to/originals/IMG_0001.JPG",
+      "source_sha256": "<sha256 of the original>",
+      "reference": "/path/to/references/IMG_0001-natural.png",
+      "recipe": "/path/to/IMG_0001-photoshop_style.json",
+      "expected": "/path/to/approved/IMG_0001-photoshop_style.png"
+    }
+  ]
+}

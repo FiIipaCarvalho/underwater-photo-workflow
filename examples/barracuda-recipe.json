@@ -1,0 +1,148 @@
+{
+  "source": "barracuda.JPG",
+  "source_sha256": "c460dc1f8c4c32ba405a5804c816edc3da81853201a92d911e3052b948a08fba",
+  "source_size": [
+    1600,
+    1200
+  ],
+  "ai_reference": "barracuda-natural.png",
+  "ai_tool": "ChatGPT built-in image_gen (embedded label: gpt-image)",
+  "ai_prompt_selected": "Use case: lighting-weather\nAsset type: corrected underwater photograph\nPrimary request: Apply colour, tone, haze reduction and restrained photographic sharpening ONLY to the supplied image. Neutralize the cyan-green cast while preserving believable blue water and restore only plausible warm channel information.\nInput images: Image 1 is the sole edit target and must remain pixel-aligned.\nCritical invariants: Keep the exact 1600:1200 framing and reproduce every scene edge in the same location. The barracuda must retain its exact original position, length, outline, pose, fins, tail, head, eye, markings and level of detail. The boat hull edge, black panel, ladder, water-surface reflections, seabed, seagrass, shadows and particles must remain in their exact original locations and shapes. Do not redraw, beautify, move, enlarge, shrink, sharpen into new anatomy, remove, add or reconstruct any object or texture. No changed fish anatomy, hull texture or ladder geometry. No crop, text or watermark. This must look like a conventional colour-grade of the original photograph, not a regenerated scene.",
+  "ai_follow_up": "The first draft was rejected because it materially redrew the barracuda, ladder and hull texture. The selected reference is the stricter second request.",
+  "ai_output_size": [
+    1448,
+    1086
+  ],
+  "photoshop_style_output": "barracuda-photoshop_style.png",
+  "steps": [
+    {
+      "op": "red_denoise",
+      "sigma": 1.2
+    },
+    {
+      "op": "channel_mixer",
+      "r_from_g": 0.14,
+      "keep": 0.8
+    },
+    {
+      "op": "auto_levels",
+      "lo": 0.3,
+      "hi": 99.7,
+      "snap": 0.38,
+      "mid": [
+        1.04,
+        1.02,
+        0.92
+      ]
+    },
+    {
+      "op": "neutral_shadows",
+      "amount": 0.4
+    },
+    {
+      "op": "match_color",
+      "strength": 0.82
+    },
+    {
+      "op": "shadows_highlights",
+      "amount": 0.14
+    },
+    {
+      "op": "s_curve",
+      "strength": 0.12
+    },
+    {
+      "op": "clarity",
+      "amount": 0.16
+    },
+    {
+      "op": "subject_mask",
+      "polygon": [
+        [
+          355,
+          324
+        ],
+        [
+          373,
+          309
+        ],
+        [
+          405,
+          315
+        ],
+        [
+          433,
+          327
+        ],
+        [
+          469,
+          347
+        ],
+        [
+          500,
+          365
+        ],
+        [
+          507,
+          380
+        ],
+        [
+          490,
+          391
+        ],
+        [
+          452,
+          379
+        ],
+        [
+          423,
+          362
+        ],
+        [
+          388,
+          350
+        ],
+        [
+          363,
+          348
+        ]
+      ],
+      "feather": 18,
+      "sat_lo": 0
+    },
+    {
+      "op": "curves_gamma",
+      "gamma": 0.82,
+      "where": "subject"
+    },
+    {
+      "op": "shadows_highlights",
+      "amount": 0.32,
+      "where": "subject"
+    },
+    {
+      "op": "clarity",
+      "amount": 0.08,
+      "where": "subject"
+    },
+    {
+      "op": "unsharp",
+      "radius": 1.5,
+      "percent": 45,
+      "threshold": 4
+    }
+  ],
+  "note": "Revised after review: reduced Match Color to 0.82, restored global contrast without Levels clipping, added restrained global clarity, and strengthened the feathered barracuda midtone/shadow lift. One final high-threshold unsharp pass.",
+  "qc": {
+    "clip_percent_rgb": [
+      0.006,
+      0.017,
+      0.005
+    ],
+    "full_frame_reviewed": true,
+    "subject_100pct_reviewed": true,
+    "mask_edge_reviewed": true
+  },
+  "limitation": "The AI reference redraws fine fish, ladder, hull and seabed detail. The Photoshop-style edit uses it only for colour/tone and does not chase invented detail.",
+  "revision": "v2 replaces the rejected v1, which was too dark, flat and grey-blue."
+}

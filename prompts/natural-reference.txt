@@ -1,0 +1,11 @@
+Use case: lighting-weather
+Asset type: corrected underwater photograph
+Primary request: Produce a NATURAL colour-corrected version of the supplied underwater photograph featuring <SUBJECT AND SETTING>. Neutralize the excessive cyan-green cast, gently restore plausible warm wavelengths, improve midtone contrast and clarity, reduce mild underwater haze and visible backscatter only where it can be done without inventing detail, and apply restrained sharpening.
+Input images: Image 1 is the sole edit target.
+Style/medium: realistic underwater photography.
+Lighting/mood: natural ambient underwater light; believable depth and water colour.
+Constraints: Preserve the exact subjects, positions, silhouettes, anatomy, fins, appendages, markings, coral structures, background, composition, crop, perspective, lighting direction, particle distribution and all scene content. This is a photographic correction only, not a reconstruction. Keep colours credible and restrained. No added or removed objects, no movement, duplication, altered organisms, invented texture, text or watermark.
+
+FOLLOW-UP IF THE FIRST RESULT REDRAWS CONTENT
+
+Apply colour, tone, haze reduction and restrained photographic sharpening ONLY to the original supplied image. The input must remain pixel-aligned. Preserve every subject, anatomical edge, marking, structure, particle and background edge in its exact original position and shape. Do not redraw, reconstruct, beautify, move, enlarge, shrink, remove or add anything. Keep the original crop and aspect ratio. This must look like a conventional colour grade, not a regenerated scene.

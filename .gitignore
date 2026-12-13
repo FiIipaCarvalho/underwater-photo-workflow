@@ -1,0 +1,49 @@
+# Photographs and generated images are never committed by default.
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+*.tif
+*.tiff
+*.ORF
+*.orf
+*.dng
+*.DNG
+*.heic
+*.npz
+# The one approved example image may be force-added later with explicit approval.
+
+# Private data
+fixtures.local.json
+*.local.json
+*.local.yaml
+dive-logs/
+dive_logs/
+*dive*log*.csv
+*.gpx
+*.kml
+.env
+*.key
+secrets*
+
+# Outputs and working folders
+outputs/
+output/
+review/
+staging/
+test-output/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# OS
+.DS_Store

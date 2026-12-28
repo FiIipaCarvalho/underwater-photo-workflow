@@ -1,0 +1,18 @@
+{
+  "title": "Example trip",
+  "working_dir": "~/photos/example-trip",
+  "originals": [
+    {"dir": "~/photos/example-trip/originals", "glob": "*.JPG"}
+  ],
+  "id_rule": "stem",
+  "ai_reference": {"dir": "~/photos/example-trip/ai", "glob": "{id}-natural.png"},
+  "recipes": "~/photos/example-trip/recipes.json",
+  "edits": {"dir": "~/photos/example-trip/edits", "pattern": "{id}-photoshop_style.png"},
+  "candidates": {"dir": "~/photos/example-trip/staging/candidates", "glob": "{id}-photoshop_style*.png", "qc": "qc.csv"},
+  "review": "~/photos/example-trip/review",
+  "picker": {
+    "picks": "~/photos/example-trip/review/picks.json",
+    "flags": "~/photos/example-trip/review/flags.json",
+    "actions": [["ai", "Closer to AI"], ["sharp", "Sharper"], ["cw", "Rotate ↻"], ["ccw", "Rotate ↺"], ["remove", "Remove"]]
+  }
+}

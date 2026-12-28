@@ -1,4 +1,4 @@
-"""Command line: uwphoto render | grid | ops."""
+"""Command line: uwphoto render | grid | review | ops."""
 import argparse
 import json
 import sys
@@ -33,6 +33,11 @@ def _grid(a):
     print(make_grid(a.input, a.output))
 
 
+def _review(a):
+    from .review import serve
+    serve(a.project, a.port, a.picks)
+
+
 def _ops(a):
     import inspect
     from .ops.operations import OPS
@@ -60,6 +65,12 @@ def main(argv=None):
     g.add_argument("input", type=Path)
     g.add_argument("--output", type=Path)
     g.set_defaults(func=_grid)
+
+    v = sub.add_parser("review", help="review page: compare edits, mark changes, choose candidates")
+    v.add_argument("--project", type=Path, required=True, help="project file (templates/project.example.json)")
+    v.add_argument("--port", type=int, default=8766)
+    v.add_argument("--picks", type=Path, help="picks file to use instead of the project's")
+    v.set_defaults(func=_review)
 
     o = sub.add_parser("ops", help="list operations and their parameters")
     o.set_defaults(func=_ops)

@@ -52,6 +52,22 @@ Each render writes beside the output:
 
 `--save-fit DIR` keeps the photo's Match Color fit for later analysis.
 
+## Review page
+
+```bash
+uwphoto review --project project.json          # then open http://127.0.0.1:8766
+```
+
+A page on this computer only, for every photo that has an edit or a candidate:
+
+- a grid with action buttons (default: Closer to AI, Sharper, Rotate, Remove) and a note per photo;
+- click a photo to compare the original, the AI reference and the current edit;
+- when candidates exist, choose one or keep the current edit; their QC numbers are shown.
+
+Every click saves to the picks file: `{"<id>": {"actions": [...], "note": "...", "candidate": "<file>" | "rejected"}}`. Originals, references, edits and candidates are only read; display copies are cached in `<review>/_review_cache/`.
+
+The project file says where a trip's files are: copy `templates/project.example.json` and keep it with your own setup, not in this repository. `--picks FILE` uses another picks file, for example a copy for testing.
+
 ## Your own setup
 
 This repository is generic. Keep your own photo folders, project settings, approved fixtures and any publishing to a website **outside it**: in your own workspace or a private repository that installs this package and calls `uwphoto`. Nothing here assumes a folder layout or a website.
